@@ -10,23 +10,23 @@ Connected to the TryHackMe network using OpenVPN, then verified connectivity to 
 sudo openvpn open-vpn.ovpn
 ```
 
-![OpenVPN connection](images/step1.png)
+![OpenVPN connection](step1.png)
 
 ```
 ping -c 4 10.48.182.201
 ```
 
-![Ping test to target](images/step2.png)
+![Ping test to target](step2.png)
 
 ## 2. Enumerate the web server
 
 Browsing to `http://10.48.182.201` loads the target's homepage, which displays a Brooklyn Nine-Nine poster.
 
-![Target homepage](images/step3.png)
+![Target homepage](step3.png)
 
 I opened the poster image in a new tab (`/brooklyn99.jpg`) and saved it locally for analysis.
 
-![Saving the poster image](images/step4.png)
+![Saving the poster image](step4.png)
 
 ## 3. Extract hidden data with StegSeek
 
@@ -37,7 +37,7 @@ stegseek brooklyn99.jpg /usr/share/wordlists/rockyou.txt
 cat brooklyn99.jpg.out
 ```
 
-![StegSeek extraction](images/step5.png)
+![StegSeek extraction](step5.png)
 
 ## 4. Log in as Holt
 
@@ -48,7 +48,7 @@ ssh holt@10.48.182.201
 whoami
 ```
 
-![SSH login as holt](images/step6.png)
+![SSH login as holt](step6.png)
 
 ## 5. Capture the user flag
 
@@ -59,11 +59,11 @@ pwd; ls -l
 cat user.txt
 ```
 
-![Listing home directory and reading user.txt](images/step7.png)
+![Listing home directory and reading user.txt](step7.png)
 
 I submitted the flag on TryHackMe and it was accepted as correct.
 
-![User flag accepted](images/step8.png)
+![User flag accepted](step8.png)
 
 **User flag:** `ee11cbb19052e40b07aac0ca060c23ee`
 
@@ -75,7 +75,7 @@ Next, I ran `sudo -l` to check which commands Holt may run with elevated privile
 sudo -l
 ```
 
-![sudo -l output](images/step9.png)
+![sudo -l output](step9.png)
 
 ## 7. Privilege escalation via nano
 
@@ -87,7 +87,7 @@ sudo /bin/nano
 whoami
 ```
 
-![Spawning a root shell from nano](images/step10.png)
+![Spawning a root shell from nano](step10.png)
 
 ## 8. Capture the root flag
 
@@ -99,7 +99,7 @@ ls -l /root
 cat /root/root.txt
 ```
 
-![Root flag](images/step11.png)
+![Root flag](step11.png)
 
 **Root flag:** `63a9f0ea7bb98050796b649e85481845`
 
